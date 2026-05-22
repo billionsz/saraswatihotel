@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saraswati Hotel & Rooms – Narnaul</title>
+
+<!-- Fonts -->
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+/* === DESIGN TOKENS === */
+:root, [data-theme="light"] {
+  /* Custom warm palette — hotel/hospitality: deep saffron-gold + ivory */
+  --color-bg:             #faf8f3;
+  --color-surface:        #fdf9f1;
+  --color-surface-2:      #fff8e7;
+  --color-surface-offset: #f3ede0;
+  --color-surface-offset-2: #ede4d2;
+  --color-surface-dynamic: #e2d7c0;
+  --color-divider:        #d8ceb8;
+  --color-border:         #cfc3a8;
+
+  --color-text:           #241e12;
+  --color-text-muted:     #7a6e58;
+  --color-text-faint:     #b5a98d;
+  --color-text-inverse:   #fdf9f1;
+
+  /* Gold accent */
+  --color-primary:        #b8892c;
+  --color-primary-hover:  #9a6f1f;
+  --color-primary-active: #7a5515;
+  --color-primary-highlight: #f0e0b6;
+
+  --color-success:        #437a22;
+  --color-error:          #a12c2c;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --transition-interactive: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-sm: 0 1px 3px oklch(0.2 0.04 60 / 0.08);
+  --shadow-md: 0 4px 16px oklch(0.2 0.04 60 / 0.10);
+  --shadow-lg: 0 12px 40px oklch(0.2 0.04 60 / 0.15);
+  --shadow-xl: 0 24px 64px oklch(0.2 0.04 60 / 0.20);
+
+  --content-default: 1100px;
+  --content-narrow: 720px;
+
+  --font-display: 'Zodiak', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+
+  /* Type scale */
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-hero: clamp(3rem,     1rem    + 5vw,    6rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+}
+
+[data-theme="dark"] {
+  --color-bg:             #16140e;
+  --color-surface:        #1c1a12;
+  --color-surface-2:      #211f16;
+  --color-surface-offset: #1e1c13;
+  --color-surface-offset-2: #25231a;
+  --color-surface-dynamic: #302d22;
+  --color-divider:        #2a2820;
+  --color-border:         #3d3a2e;
+  --color-text:           #e8e0cc;
+  --color-text-muted:     #8c8268;
+  --color-text-faint:     #5e5645;
+  --color-text-inverse:   #16140e;
+  --color-primary:        #d4a84b;
+  --color-primary-hover:  #e8be6a;
+  --color-primary-active: #f0cf88;
+  --color-primary-highlight: #3d3018;
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.25);
+  --shadow-md: 0 4px 16px oklch(0 0 0 / 0.35);
+  --shadow-lg: 0 12px 40px oklch(0 0 0 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #16140e; --color-surface: #1c1a12; --color-surface-2: #211f16;
+    --color-surface-offset: #1e1c13; --color-surface-offset-2: #25231a;
+    --color-surface-dynamic: #302d22; --color-divider: #2a2820;
+    --color-border: #3d3a2e; --color-text: #e8e0cc;
+    --color-text-muted: #8c8268; --color-text-faint: #5e5645;
+    --color-text-inverse: #16140e; --color-primary: #d4a84b;
+    --color-primary-hover: #e8be6a; --color-primary-active: #f0cf88;
+    --color-primary-highlight: #3d3018;
+  }
+}
+
+/* === BASE === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  min-height: 100dvh;
+  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+h1,h2,h3,h4,h5,h6 { text-wrap: balance; line-height: 1.2; font-family: var(--font-display); }
+p, li { text-wrap: pretty; max-width: 72ch; }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input, textarea, select { font: inherit; color: inherit; }
+::selection { background: color-mix(in oklch, var(--color-primary) 20%, transparent); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === LAYOUT === */
+.container { max-width: var(--content-default); margin-inline: auto; padding-inline: clamp(var(--space-4), 4vw, var(--space-10)); }
+.container--narrow { max-width: var(--content-narrow); margin-inline: auto; padding-inline: clamp(var(--space-4), 4vw, var(--space-10)); }
+.section { padding-block: clamp(var(--space-12), 8vw, var(--space-24)); }
+
+/* === SCROLL ANIMATIONS === */
+.fade-up { opacity: 1; }
+@supports (animation-timeline: scroll()) {
+  .fade-up {
+    opacity: 0;
+    clip-path: inset(30px 0 0 0);
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+@keyframes revealUp { to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+.fade-in { opacity: 1; }
+@supports (animation-timeline: scroll()) {
+  .fade-in {
+    opacity: 0;
+    animation: revealFade linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+@keyframes revealFade { to { opacity: 1; } }
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: var(--space-4) 0;
+  transition: background var(--transition-interactive), box-shadow var(--transition-interactive);
+}
+.navbar.scrolled {
+  background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
+}
+.navbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.nav-logo-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.nav-logo-text span { display: block; font-size: var(--text-xs); font-family: var(--font-body); font-weight: 400; color: var(--color-text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.nav-links {
+  display: flex; align-items: center; gap: var(--space-6); list-style: none;
+}
+.nav-links a {
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted);
+  transition: color var(--transition-interactive);
+}
+.nav-links a:hover { color: var(--color-primary); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-5); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 600; transition: background var(--transition-interactive), color var(--transition-interactive), box-shadow var(--transition-interactive), transform var(--transition-interactive); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-hover); box-shadow: var(--shadow-md); }
+.btn-ghost { color: var(--color-text-muted); padding: var(--space-2) var(--space-3); }
+.btn-ghost:hover { color: var(--color-text); background: var(--color-surface-offset); }
+.theme-btn { width: 36px; height: 36px; padding: 0; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-full); color: var(--color-text-muted); }
+.theme-btn:hover { background: var(--color-surface-offset); color: var(--color-text); }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: var(--space-2); }
+.hamburger span { width: 22px; height: 2px; background: var(--color-text); border-radius: 2px; transition: all 0.3s; }
+.mobile-nav { display: none; position: fixed; inset: 0; background: var(--color-surface); z-index: 99; padding: var(--space-20) var(--space-8) var(--space-8); flex-direction: column; gap: var(--space-6); }
+.mobile-nav.open { display: flex; }
+.mobile-nav a { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); font-weight: 500; border-bottom: 1px solid var(--color-divider); padding-bottom: var(--space-4); }
+.mobile-close { position: absolute; top: var(--space-5); right: var(--space-6); font-size: var(--text-lg); }
+
+/* === HERO === */
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(
+    in oklch 160deg,
+    oklch(0.18 0.06 60) 0%,
+    oklch(0.25 0.08 55) 35%,
+    oklch(0.35 0.10 50) 70%,
+    oklch(0.45 0.09 45) 100%
+  );
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80") center/cover no-repeat;
+  opacity: 0.35;
+  mix-blend-mode: luminosity;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, oklch(0.12 0.05 55 / 0.95) 0%, oklch(0.12 0.05 55 / 0.3) 60%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  padding-bottom: clamp(var(--space-12), 8vw, var(--space-20));
+  padding-top: 120px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: color-mix(in oklch, var(--color-primary) 15%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-primary) 35%, transparent);
+  color: var(--color-primary);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: var(--space-5);
+}
+[data-theme="dark"] .hero-eyebrow, :root:not([data-theme]) .hero-eyebrow { color: #d4a84b; }
+.hero h1 {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  color: #fdf9f1;
+  line-height: 1.05;
+  margin-bottom: var(--space-5);
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: italic; color: var(--color-primary); }
+[data-theme="dark"] .hero h1 em, :root:not([data-theme]) .hero h1 em { color: #d4a84b; }
+.hero-desc {
+  font-size: var(--text-lg);
+  color: oklch(from #fdf9f1 l c h / 0.75);
+  max-width: 48ch;
+  margin-bottom: var(--space-8);
+  font-weight: 400;
+}
+.hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.btn-hero {
+  background: var(--color-primary); color: #fff;
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--text-base); font-weight: 600;
+  border-radius: var(--radius-full);
+  box-shadow: 0 8px 32px oklch(0.5 0.15 50 / 0.35);
+  transition: all var(--transition-interactive);
+}
+.btn-hero:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: 0 14px 40px oklch(0.5 0.15 50 / 0.45); }
+.btn-outline-white {
+  border: 1.5px solid oklch(1 0 0 / 0.4);
+  color: #fdf9f1;
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--text-base); font-weight: 500;
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(6px);
+  transition: all var(--transition-interactive);
+}
+.btn-outline-white:hover { border-color: oklch(1 0 0 / 0.7); background: oklch(1 0 0 / 0.08); }
+
+/* Hero stats bar */
+.hero-stats {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: oklch(1 0 0 / 0.08);
+  border-top: 1px solid oklch(1 0 0 / 0.1);
+}
+.hero-stat {
+  background: oklch(0.12 0.03 55 / 0.7);
+  backdrop-filter: blur(12px);
+  padding: var(--space-5) var(--space-6);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero-stat-value { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-primary); font-weight: 700; line-height: 1; }
+[data-theme="dark"] .hero-stat-value { color: #d4a84b; }
+.hero-stat-label { font-size: var(--text-xs); color: oklch(1 0 0 / 0.6); letter-spacing: 0.06em; text-transform: uppercase; margin-top: var(--space-1); }
+
+/* === ABOUT === */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative; border-radius: var(--radius-2xl); overflow: hidden;
+  aspect-ratio: 4/5; box-shadow: var(--shadow-xl);
+}
+.about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.about-badge {
+  position: absolute; bottom: var(--space-5); left: var(--space-5);
+  background: color-mix(in oklch, var(--color-primary) 15%, var(--color-surface) 85%);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklch, var(--color-primary) 30%, transparent);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.about-badge-icon { font-size: 1.8rem; line-height: 1; }
+.about-badge-text { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0.05em; }
+.about-badge-text strong { display: block; font-size: var(--text-base); font-family: var(--font-display); color: var(--color-text); }
+.section-eyebrow { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-3); }
+.section-title { font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-5); line-height: 1.15; }
+.section-body { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.8; margin-bottom: var(--space-6); }
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+.feature-list li { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); }
+.feature-list .check { width: 20px; height: 20px; background: var(--color-primary-highlight); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; color: var(--color-primary); }
+
+/* === ROOMS === */
+.rooms-header { text-align: center; margin-bottom: clamp(var(--space-8), 5vw, var(--space-16)); }
+.rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-6); }
+.room-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-interactive), box-shadow var(--transition-interactive);
+}
+.room-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.room-img { aspect-ratio: 16/10; overflow: hidden; }
+.room-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.room-card:hover .room-img img { transform: scale(1.05); }
+.room-info { padding: var(--space-5) var(--space-6); }
+.room-info h3 { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.room-info p { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-4); }
+.room-amenities { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.amenity-tag {
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-divider);
+  padding: 2px var(--space-2); border-radius: var(--radius-full);
+  display: flex; align-items: center; gap: 4px;
+}
+.room-footer { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+.room-price { font-family: var(--font-display); }
+.room-price .amount { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }
+.room-price .per { font-size: var(--text-xs); color: var(--color-text-muted); }
+.btn-sm { padding: var(--space-2) var(--space-4); font-size: var(--text-xs); font-weight: 600; background: var(--color-primary); color: #fff; border-radius: var(--radius-full); transition: all var(--transition-interactive); }
+.btn-sm:hover { background: var(--color-primary-hover); }
+
+/* === AMENITIES === */
+.amenities-bg { background: var(--color-surface-offset); }
+.amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--space-4); }
+.amenity-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  text-align: center;
+  transition: transform var(--transition-interactive), box-shadow var(--transition-interactive), border-color var(--transition-interactive);
+}
+.amenity-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--color-primary); }
+.amenity-icon { width: 48px; height: 48px; margin: 0 auto var(--space-3); background: var(--color-primary-highlight); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: var(--color-primary); }
+.amenity-card h4 { font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-1); }
+.amenity-card p { font-size: var(--text-xs); color: var(--color-text-muted); max-width: none; }
+
+/* === TESTIMONIALS === */
+.testimonials-header { text-align: center; margin-bottom: clamp(var(--space-8), 5vw, var(--space-12)); }
+.rating-summary { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-bottom: var(--space-10); }
+.rating-big { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: var(--color-primary); line-height: 1; }
+.stars { color: var(--color-primary); font-size: 1.3rem; }
+.rating-meta { font-size: var(--text-sm); color: var(--color-text-muted); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--space-5); }
+.review-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+.review-stars { color: var(--color-primary); margin-bottom: var(--space-3); font-size: 0.9rem; }
+.review-text { font-size: var(--text-sm); color: var(--color-text-muted); font-style: italic; margin-bottom: var(--space-4); line-height: 1.7; }
+.review-author { font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+.review-date { font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* === LOCATION === */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+.location-info h2 { margin-bottom: var(--space-5); }
+.location-detail { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
+.location-detail-icon { width: 40px; height: 40px; background: var(--color-primary-highlight); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-primary); flex-shrink: 0; }
+.location-detail-text { font-size: var(--text-sm); color: var(--color-text-muted); }
+.location-detail-text strong { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-text); margin-bottom: 2px; }
+.map-embed { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--color-border); height: 420px; background: var(--color-surface-offset); display: flex; align-items: center; justify-content: center; }
+.map-embed iframe { width: 100%; height: 100%; border: none; }
+
+/* === BOOKING CTA === */
+.booking-cta {
+  background: linear-gradient(in oklch 135deg, oklch(0.22 0.08 55) 0%, oklch(0.3 0.1 50) 100%);
+  color: #fdf9f1;
+  position: relative; overflow: hidden;
+}
+.booking-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("https://images.unsplash.com/photo-1455587734955-081b22074882?w=1400&q=70") center/cover;
+  opacity: 0.15; mix-blend-mode: overlay;
+}
+.booking-cta-content { position: relative; z-index: 1; text-align: center; max-width: 640px; margin: 0 auto; }
+.booking-cta h2 { font-size: var(--text-2xl); color: inherit; margin-bottom: var(--space-4); }
+.booking-cta p { font-size: var(--text-lg); color: oklch(1 0 0 / 0.75); margin-bottom: var(--space-8); max-width: none; }
+.cta-btns { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+
+/* Booking form */
+.booking-form-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-xl);
+  margin-top: var(--space-12);
+  position: relative; z-index: 1;
+}
+.booking-form-title { font-family: var(--font-display); font-size: var(--text-xl); color: #fdf9f1; text-align: center; margin-bottom: var(--space-6); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.form-group { display: flex; flex-direction: column; gap: var(--space-1); }
+.form-group label { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+.form-group input, .form-group select {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary) 15%, transparent);
+}
+.form-submit { margin-top: var(--space-5); width: 100%; }
+
+/* === FOOTER === */
+.footer {
+  background: oklch(0.14 0.05 55);
+  color: oklch(1 0 0 / 0.65);
+  padding-block: clamp(var(--space-10), 6vw, var(--space-16));
+}
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--space-8); }
+.footer-brand p { font-size: var(--text-sm); color: oklch(1 0 0 / 0.5); margin-top: var(--space-3); max-width: 30ch; line-height: 1.7; }
+.footer-col h5 { font-size: var(--text-sm); font-weight: 700; color: oklch(1 0 0 / 0.9); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-4); }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-col ul li a { font-size: var(--text-sm); color: oklch(1 0 0 / 0.55); transition: color var(--transition-interactive); }
+.footer-col ul li a:hover { color: var(--color-primary); }
+.footer-bottom { border-top: 1px solid oklch(1 0 0 / 0.08); margin-top: var(--space-8); padding-top: var(--space-6); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-xs); color: oklch(1 0 0 / 0.35); }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid, .location-grid { grid-template-columns: 1fr; }
+  .about-img-wrap { aspect-ratio: 4/3; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .rating-summary { flex-direction: column; gap: var(--space-3); }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-close btn-ghost" onclick="closeMobileNav()">✕ Close</button>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#rooms" onclick="closeMobileNav()">Rooms</a>
+  <a href="#amenities" onclick="closeMobileNav()">Amenities</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#location" onclick="closeMobileNav()">Location</a>
+  <a href="#booking" class="btn btn-primary" style="justify-content:center; margin-top:var(--space-4)" onclick="closeMobileNav()">Book Now</a>
+</nav>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="#" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" aria-label="Saraswati Hotel Logo">
+        <circle cx="20" cy="20" r="20" fill="currentColor" style="color:var(--color-primary)"/>
+        <!-- Lotus petals -->
+        <g fill="none" stroke="#fdf9f1" stroke-width="1.2">
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(0 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(90 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(135 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(180 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(225 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(270 20 20)"/>
+          <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(315 20 20)"/>
+        </g>
+        <circle cx="20" cy="20" r="4" fill="#fdf9f1"/>
+      </svg>
+      <div class="nav-logo-text">
+        Saraswati
+        <span>Hotel & Rooms · Narnaul</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="#booking" class="btn btn-primary">Book Now</a>
+      <button class="hamburger" onclick="openMobileNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div style="width:100%; position:relative; z-index:1;">
+    <div class="hero-content container">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Narnaul, Haryana · Rated 3.9/5
+      </div>
+      <h1>Your Home Away<br>from <em>Home</em></h1>
+      <p class="hero-desc">Experience warm hospitality, clean & comfortable rooms, and easy access to Narnaul's best attractions — right on Rewari Road.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn-hero">Book Your Stay</a>
+        <a href="#rooms" class="btn-outline-white">Explore Rooms</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-value">3.9★</div><div class="hero-stat-label">Guest Rating</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">₹2,394</div><div class="hero-stat-label">Starting Per Night</div></div>
+      <div class="hero-stat"><div class="hero-stat-value">24/7</div><div class="hero-stat-label">Front Desk</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Saraswati Hotel lobby and rooms" width="600" height="750" loading="lazy">
+        <div class="about-badge">
+          <span class="about-badge-icon">🏅</span>
+          <div class="about-badge-text">
+            <strong>Top Rated</strong>
+            in Narnaul
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-eyebrow">About Us</div>
+        <h2 class="section-title">Comfort & Convenience in the Heart of Narnaul</h2>
+        <p class="section-body">Located in Kailash Nagar on Rewari Road, Saraswati Hotel and Rooms is designed for business travellers and families alike. We're just 280 m from Govt. ITI Narnaul and 2.3 km from the Railway Station, making us the most conveniently situated hotel in town.</p>
+        <p class="section-body">Our guests consistently praise our cleanliness, cooperative staff, and well-equipped rooms — with Wi-Fi, parking, and a restaurant on-site to make your stay effortless.</p>
+        <ul class="feature-list">
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Free Wi-Fi across all rooms & common areas</li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>On-site restaurant & coffee shop</li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Kids play area & yoga facilities</li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Ample parking for cars & two-wheelers</li>
+          <li><span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Check-in 10 AM · Check-out 11 AM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="section amenities-bg" id="rooms">
+  <div class="container">
+    <div class="rooms-header fade-up">
+      <div class="section-eyebrow" style="text-align:center">Our Rooms</div>
+      <h2 class="section-title" style="text-align:center">Choose Your Perfect Stay</h2>
+      <p style="color:var(--color-text-muted); text-align:center; max-width:50ch; margin:0 auto; font-size:var(--text-base)">Every room is designed for comfort with modern amenities to make your stay memorable.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card fade-up">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049552240-59c37f38802b?w=700&q=80" alt="Standard Deluxe Room" width="700" height="437" loading="lazy">
+        </div>
+        <div class="room-info">
+          <h3>Standard Deluxe Room</h3>
+          <p>Comfortable, well-ventilated room ideal for a solo traveller or couple — equipped with everything you need for a refreshing stay.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">👥 2 Guests</span>
+            <span class="amenity-tag">📶 Wi-Fi</span>
+            <span class="amenity-tag">🌡 AC</span>
+            <span class="amenity-tag">🛁 Attached Bath</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="amount">₹2,394</span>
+              <span class="per">/ night</span>
+            </div>
+            <a href="#booking" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-card fade-up">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?w=700&q=80" alt="Premium Room" width="700" height="437" loading="lazy">
+        </div>
+        <div class="room-info">
+          <h3>Premium Deluxe Room</h3>
+          <p>Upgraded furnishings, a work desk, and sofa for added comfort — perfect for business travellers or those who want a little extra luxury.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">👥 2 Guests</span>
+            <span class="amenity-tag">📶 Wi-Fi</span>
+            <span class="amenity-tag">🪑 Work Desk</span>
+            <span class="amenity-tag">🛋 Sofa</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="amount">₹2,651</span>
+              <span class="per">/ night</span>
+            </div>
+            <a href="#booking" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-card fade-up">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&q=80" alt="Family Suite" width="700" height="437" loading="lazy">
+        </div>
+        <div class="room-info">
+          <h3>Family Suite</h3>
+          <p>Spacious layout ideal for families and groups. Extra seating, more room to breathe, and all the amenities of our deluxe rooms.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">👨‍👩‍👧 4 Guests</span>
+            <span class="amenity-tag">📶 Wi-Fi</span>
+            <span class="amenity-tag">🌡 AC</span>
+            <span class="amenity-tag">🧸 Kids Area</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="amount">₹3,249</span>
+              <span class="per">/ night</span>
+            </div>
+            <a href="#booking" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section" id="amenities">
+  <div class="container">
+    <div class="rooms-header fade-up">
+      <div class="section-eyebrow" style="text-align:center">Facilities</div>
+      <h2 class="section-title" style="text-align:center">Everything You Need</h2>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <h4>Free Wi-Fi</h4>
+        <p>High-speed internet across all areas</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+        <h4>Restaurant</h4>
+        <p>In-house dining with quality food</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <h4>Parking</h4>
+        <p>Ample free parking on premises</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4>24/7 Service</h4>
+        <p>Round-the-clock front desk support</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4>Kids Play Area</h4>
+        <p>Dedicated play zone for children</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h4>Yoga Facility</h4>
+        <p>Peaceful yoga space for wellness</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h4>Coffee Shop</h4>
+        <p>Refreshments and light snacks</p>
+      </div>
+      <div class="amenity-card fade-up">
+        <div class="amenity-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>Work Desk</h4>
+        <p>Dedicated workspace in select rooms</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section amenities-bg" id="reviews">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <div class="section-eyebrow">Guest Reviews</div>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+    <div class="rating-summary fade-in">
+      <div class="rating-big">3.9</div>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <div class="rating-meta">Based on 24 verified ratings</div>
+        <div class="rating-meta" style="color:var(--color-primary); font-weight:600">Cleanliness Rated 4.0/5</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Clean and nice Saraswati Hotel and Rooms at a reasonable price. Located on the highway so easy access. Highly recommended if you're nearby and looking for a comfortable stay."</p>
+        <div class="review-author">MakeMyTrip Customer</div>
+        <div class="review-date">Verified Guest</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great property — cooperative staff and located near the bus stand. All facilities available including Wi-Fi and parking. Very satisfied with the stay."</p>
+        <div class="review-author">Anil Kumar Yadav</div>
+        <div class="review-date">Verified Guest</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Staff is very supportive and the property is good. Food quality is also good. Just needs attention on electricity supply. Overall a great experience."</p>
+        <div class="review-author">Akash A.</div>
+        <div class="review-date">Verified Guest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="fade-up">
+        <div class="section-eyebrow">Find Us</div>
+        <h2 class="section-title">Perfectly Located in Narnaul</h2>
+        <p class="section-body">We're situated on Rewari Road in Kailash Nagar — one of Narnaul's most accessible spots for both highway travellers and city visitors.</p>
+        <div class="location-detail">
+          <div class="location-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="location-detail-text">
+            <strong>Address</strong>
+            Rewari Road, Kailash Nagar, Narnaul, Mahendergarh, Haryana 123001
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="location-detail-text">
+            <strong>Phone</strong>
+            Call for reservations & enquiries
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="location-detail-text">
+            <strong>Check-in / Check-out</strong>
+            Check-in: 10:00 AM · Check-out: 11:00 AM
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></div>
+          <div class="location-detail-text">
+            <strong>Nearby Landmarks</strong>
+            280m to Govt. ITI Narnaul · 2.3km to Railway Station · 2km to PG College
+          </div>
+        </div>
+      </div>
+      <div class="map-embed fade-in">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.929!2d76.1050!3d28.0452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1e0a6b4b0001%3A0x1234567890abcdef!2sNarnaul%2C%20Haryana%20123001!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Saraswati Hotel Location Map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="booking-cta section" id="booking">
+  <div class="container">
+    <div class="booking-cta-content">
+      <div class="section-eyebrow" style="color:var(--color-primary); justify-content:center; display:flex; margin-bottom:var(--space-3)">Book Direct & Save</div>
+      <h2>Ready for a Comfortable Stay?</h2>
+      <p>Book directly for the best rates. We're available on MakeMyTrip, Goibibo, or you can call us directly.</p>
+      <div class="cta-btns">
+        <a href="https://www.makemytrip.com/hotels/saraswati_hotel_and_rooms-details-narnaul.html" target="_blank" rel="noopener noreferrer" class="btn-hero">Book on MakeMyTrip</a>
+        <a href="https://www.goibibo.com/hotels/saraswati-and-rooms-hotel-in-narnaul-3722914546372544794/" target="_blank" rel="noopener noreferrer" class="btn-outline-white">Book on Goibibo</a>
+      </div>
+    </div>
+
+    <div class="booking-form-wrap fade-up">
+      <h3 style="font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:var(--space-6); color:var(--color-text);">Quick Enquiry</h3>
+      <form onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone / Email</label>
+            <input type="text" placeholder="Contact details" required>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:var(--space-4)">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" required>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:var(--space-4)">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select>
+              <option>Standard Deluxe Room</option>
+              <option>Premium Deluxe Room</option>
+              <option>Family Suite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <select>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3-4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit" style="padding:var(--space-3) var(--space-6); font-size:var(--text-base); border-radius:var(--radius-full); margin-top:var(--space-6); width:100%; justify-content:center;">
+          Send Enquiry →
+        </button>
+      </form>
+      <div id="formSuccess" style="display:none; text-align:center; padding:var(--space-6); color:var(--color-success);">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto var(--space-3)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <strong style="font-size:var(--text-lg); display:block">Enquiry Received!</strong>
+        <p style="color:var(--color-text-muted); max-width:none">We'll get back to you shortly. Thank you!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:var(--space-3)">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="20" fill="#b8892c"/>
+            <g fill="none" stroke="#fdf9f1" stroke-width="1.2">
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(0 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(45 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(90 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(135 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(180 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(225 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(270 20 20)"/>
+              <ellipse cx="20" cy="14" rx="3" ry="6" transform="rotate(315 20 20)"/>
+            </g>
+            <circle cx="20" cy="20" r="4" fill="#fdf9f1"/>
+          </svg>
+          <span style="font-family:var(--font-display); font-size:1.1rem; color:oklch(1 0 0 / 0.85); font-weight:600;">Saraswati Hotel & Rooms</span>
+        </div>
+        <p>Rewari Road, Kailash Nagar, Narnaul, Mahendergarh, Haryana 123001. A trusted name in hospitality since our founding.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#rooms">Our Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Rooms</h5>
+        <ul>
+          <li><a href="#rooms">Standard Deluxe</a></li>
+          <li><a href="#rooms">Premium Deluxe</a></li>
+          <li><a href="#rooms">Family Suite</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Book Online</h5>
+        <ul>
+          <li><a href="https://www.makemytrip.com/hotels/saraswati_hotel_and_rooms-details-narnaul.html" target="_blank" rel="noopener noreferrer">MakeMyTrip</a></li>
+          <li><a href="https://www.goibibo.com/hotels/saraswati-and-rooms-hotel-in-narnaul-3722914546372544794/" target="_blank" rel="noopener noreferrer">Goibibo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Saraswati Hotel and Rooms, Narnaul. All rights reserved.</span>
+      <span>Kailash Nagar · Narnaul · Haryana</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]'),
+        r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  if(t) t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50);
+});
+
+// Mobile nav
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Form submit
+function submitForm(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
